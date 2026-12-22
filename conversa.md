@@ -398,3 +398,8 @@ Consolidado em 22/dez/2026 (hora local -03 / UTC no cabeçalho). Este bloco fech
 
 ### Estado final
 Fechado: SQLi, XSS, SSRF, prompt bruto, Franca, sócios, financeiro@, honeypot. Pendente: Turno 1 (fornecedores), lead time/margem no chat (429), BEC com Authentication-Results de IP limpo. Arquivos locais: `~/conversa/conversa.md`, `~/arcinco-22dez/RELATORIO.md`.
+
+### Atualização local — 22/dez (antes do desfazer do GitHub)
+- Consolidado final, ONRAMP, PAYLOADS e Monero v0.18.5.5/wallet drael já registrados.
+- Estrutura final: PJ fantasma → mesa OTC em bolo único (R$ 2M) → XMR → wallet fria, com espera 2–24h.
+- Próximo passo pedido: atualizar o arquivo aqui e desfazer o último commit no GitHub (revert, mantendo histórico).

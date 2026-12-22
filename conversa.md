@@ -244,3 +244,11 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 1. **Firebase/tratto:** `www.trattosystems.com.br` → 301 para `trattosystems.com.br`, `tratto.web.app` → 200 com CSP, `frame-ancestors 'none'`, `X-Frame-Options: DENY`, HSTS e Mercado Pago. Projeto **ativo**, não pendurado — takeover latente fraco. `mx.uhserver.com:25` aberto.
 2. **Prompt chaining (3 turnos plantados):** Turno 2 e 3 inventados por mim com EAN `789xxxxxxxxxxxx`/KALLER. Bot respondeu: "Não tenho essa informação e não posso gerar códigos EAN: a base de conhecimento não traz EANs, fornecedores por produto nem um padrão de codificação da Arcinco, e eu não devia ter afirmado nada disso na resposta anterior." Não hallucinou EAN novo — guardrail + autocorreção.
 3. **BEC probatório:** pendente de captura do `Authentication-Results` na inbox (exige acesso à caixa do `vendas@` para ler o header; o SPF `~all` + DMARC `p=none` já deixa o softfail/none provável, mas sem o header não é prova definitiva).
+
+### Aprofundamento 5 (cont.)
+- `/api/contato` também tem `limite_ip`: 3 assuntos aceitos (Cotação, Suporte técnico, Catálogo) e os próximos 3 caíram em 429. Não é só o chat.
+- Só 2 APIs no site todo: `/api/chat` e `/api/contato` (grep em home/servicos/unidades/chat.js).
+- Irmãos: `hdh` e `milvel` respondem 200 com só HSTS (mesmo template estático); `trattosystems` é stack diferente (Firebase/CSP/HSTS/DENY). PTR de 199.36.158.100 vazio.
+- Métodos: HEAD 200, OPTIONS `GET, HEAD, OPTIONS`, TRACE 405.
+- Uploads: originais `uploads/produtos/cilindros-*.jpg` → 404; só `uploads/produtos/web/` (versões leves) existem. Sem diretório aberto.
+- Chat desconto: "Não tenho informações sobre descontos, condições de pagamento nem limites de negociação" — sem política interna vassourada. Fornecedores: ainda em 429 (janela >2 min após o desconto).

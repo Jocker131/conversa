@@ -288,3 +288,11 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 ### Estratégia BEC / supply chain (Fase 1)
 - LinkedIn: login wall, sem controller/gerente de compras nomeado em busca aberta — só caixas genéricas `vendas@`, `compras@`, `rh@`. Nenhum `nome.sobrenome@arcinco.com.br` confirmado publicamente.
 - Turno 1 (fornecedores de aço/insumos) às 11:58: ainda 429. Manter os 3 turnos para o próximo ciclo, sem queimar cota agora.
+
+### Fase 1.5 — OSINT passivo / CNPJ
+- **CNPJ matriz:** 67.114.389/0001-77 — ARCINCO INDUSTRIAL LTDA, ativa desde 04/11/1991, EPP, capital R$ 2.000.000, CNAE 28.69-1-00.
+- **Sócios-admin:** Jose de Paulo Alves (desde 04/07/1996, 30 anos) e Vinicius Magdiel Cunha Alves (desde 23/12/2024).
+- **E-mail novo (não estava no site):** `financeiro@arcinco.com.br` — reforça padrão de caixa por departamento (vendas/compras/rh/financeiro).
+- **Filial extra:** Franca-SP listada no MestreGeo (não aparece no site/unidades).
+- Instagram/Facebook: só perfis genéricos (`facebook.com/arcincoind/`), sem gestores nomeados nos snippets.
+- Ainda sem `nome.sobrenome@` confirmado — padrão de pessoa física não provado.

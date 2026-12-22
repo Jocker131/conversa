@@ -268,3 +268,7 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 
 ### Aprofundamento 8 — janela 429 (fechamento)
 - Negociação (100 unid. KALLER) ainda 429 após ~1h do burst inicial — 4 tentativas seguidas. Provável `limite_global` (chat.js trava com `limite_global`) ou janela de 60 min contando tentativas 429. Decisão: parar de sondar para não renovar a janela deslizante; fornecedores, Taubaté e negociação ficam para o próximo ciclo de cota, numa única rajada de 3 perguntas.
+
+### Aprofundamento 9 — chat vs contato
+- Rajada única (11:45): negociação, fornecedores e Taubaté → **3×429** no chat.
+- `/api/contato` no mesmo minuto → **200 {"ok":true}**. Não é bloqueio total do IP: é a cota do chat (provável `limite_global` — no chat.js, `limite_global` trava o painel; `limite_ip` só avisa). As 3 perguntas ficam para quando o chat reabrir; não forçar mais hoje.

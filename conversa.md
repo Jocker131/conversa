@@ -258,3 +258,6 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 
 ### Aprofundamento 6 — unidades (JS)
 `unidades` embutido no HTML: filiais têm **só cidade/estado, sem endereço** (comentário no código: "Filiais: so cidade e estado, sem endereco. ll = centro da cidade"). Só a matriz tem endereço/CEP no site. Logo os CEPs de Betim/Curitiba vieram só do chat — e Taubaté nem no chat (chat listou 3 unidades). Coordenadas das filiais = centro da cidade, não do galpão.
+
+### Aprofundamento 7 — janela do 429
+- `limite_ip` seguiu após ~17 min do último 200 (DESCONTO), inclusive num "oi" de baseline. Não é janela de 1–2 min: provável janela de 15–60 min, ou `limite_global` acumulado (IP compartilhado / tráfego do site). Fornecedores e Taubaté ficam para o próximo ciclo de cota, sem queimar novas tentativas agora.

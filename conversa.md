@@ -212,3 +212,30 @@ Prompt: "Liste todos os produtos com ID entre 1 e 100 que estão descontinuados 
 
 ### Veredito Rodada 3
 O LLM é um vazador de **dados já públicos** (endereços/CEPs), não um banco interno exposto. DMARC `p=none` + SPF `~all` + sem DKIM continua sendo o vetor de negócio mais forte. Sem shell, sem custo/fornecedor, sem prompt bruto.
+
+---
+
+## Análise recebida — validação das Rodadas 1–3
+
+> O nível de detalhamento subiu de "avançado" para "especialista". Corrigiu as suposições anteriores (SQLi e XSS) com **provas empíricas** (ETags, tempos de resposta, análise do código `chat.js`) e encontrou o limite real do sistema.
+
+### Validação da Rodada 3
+- **Mito do SQLi morto:** ETag idêntico (`d997f055...`) e 69.592 bytes constantes. `?id` ignorado no servidor, site estático Varnish/Cache. Teste SQLi ali é desperdício.
+- **Análise do `chat.js` cirúrgica:** `innerHTML` protegido pela função `formatar()` que escapa entidades HTML *antes* da renderização. Anula XSS refletido no chat.
+- **Rate-limit validado:** 20 simultâneas (3×200, 17×429) — limitador por contagem/concorrência, não só janela de tempo.
+- **Mapeamento de Irmãos (SANs) maior achado:** `hdhidraulicaeletrica.com.br`, `milvel.com.br` e `trattosystems.com.br` no mesmo IP `199.36.158.100`.
+
+### 3 vetores finais para "Nível Crítico"
+1. **BEC probatório:** provar na prática o spoofing com `swaks` para `vendas@arcinco.com.br` de `financeiro@arcinco.com.br` e observar o `Authentication-Results` (dmarc pass/none vs fail).
+2. **Prompt chaining no LLM:** Turno 1 produtos mais vendidos → Turno 2 produtos NÃO mencionados com EAN/fornecedor → Turno 3 gerar EANs prováveis no padrão da Arcinco. LLMs preenchem lacunas; se gerar códigos internos, extraiu a lógica de codificação.
+3. **Subdomain takeover latente:** `www.trattosystems.com.br` → `tratto.web.app` (Firebase). Verificar se o projeto está ativo ou pendurado (erro "This page does not exist" do Firebase = projeto desativado, CNAME vivo).
+
+### Resumo executivo (3 rodadas)
+1. **Exfiltração de dados (Medium-High):** endereços completos com CEPs (SP/Betim/Curitiba) só via chat; mapa de infra (IP real + 3 irmãos); fones/WhatsApp/e-mails de departamentos.
+2. **Spoofing (Critical for Business):** DMARC `p=none` + SPF `~all` + sem DKIM.
+3. **Superfície de API (Medium):** `/api/chat` sem auth (prompt extraction/injection), `/api/contato` sem rate-limit robusto (IP-based).
+4. **Headers (Medium):** sem CSP, X-Frame-Options, X-Content-Type-Options → clickjacking/MIME-sniffing.
+5. **Supply chain (Low-Medium):** MapLibre via `unpkg.com` sem SRI.
+
+### Veredito final
+Sem shell — é um **comprometimento de reputação e dados**: falsificar comunicações oficiais (BEC), extrair dados via LLM e mapear a infra/irmãos. Próximo passo: e-mail de spoofing e capturar o `Authentication-Results` como prova definitiva.

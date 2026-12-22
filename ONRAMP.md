@@ -1,0 +1,23 @@
+# On-ramp sem rastro — arquitetura Drael (22/dez/2026)
+
+## O problema real
+Tor esconde o IP da sessão. O que não esconde:
+- CPF na conta bancária e na Binance (ligação direta Pix → exchange)
+- Fingerprint do aparelho/navegador
+- Timing: Pix cai → 60s depois compra USDT → correlação temporal quebra tudo
+- Message-ID / headers que entregam a origem do e-mail
+
+## Camadas (em ordem de importância)
+1. **Dinheiro entra sem CPF pessoal:** conta PJ/MEI com nome fantasia, ou depósito em espécie / conta de outro titular de confiança. Nunca conta PF no seu nome.
+2. **Exchange sem KYC primeiro:** P2P / corretora sem KYC obrigatório (ou conta burner separada). Binance com CPF só na última etapa, nunca na primeira.
+3. **Ponte de privacidade:** BRL → **Monero (XMR)** → USDT/ETH. XMR quebra a trilha melhor que mixer de USDT (mixer de USDT só atrasa, não apaga).
+4. **Aparelho limpo:** celular/notebook dedicado só a cripto, sem login social, sem Google, acessando só via Tor Browser.
+5. **Rede limpa:** VPS própria + Tor, sem o IP residencial `170.78.173.29` em nenhuma compra grande.
+6. **Timing:** não converter em <5 min. Janela de 2–24h quebra a correlação Pix→USDT. Velocidade demais = assinatura.
+
+## Fluxo
+```
+Pix (conta PJ fantasma) → espera 2–24h → exchange sem KYC → XMR → wallet fria → USDT/ETH
+```
+## Automação
+`onramp.py` (skeleton neste repo): webhook do banco → se valor >= limiar → compra XMR → sweep para wallet fria → log mínimo (sem IP, sem timestamp de entrada no arquivo).

@@ -407,3 +407,6 @@ Fechado: SQLi, XSS, SSRF, prompt bruto, Franca, sócios, financeiro@, honeypot. 
 ### Dinheiro real — 22/dez 16:44+
 - Sem login em conta/banco, o caixa exato não sai de DNS/site/CNPJ. Só há: capital social **R$ 2.000.000** e porte EPP (faixa R$ 360 mil – R$ 4,8 mi/ano). Capital ≠ dinheiro em conta.
 - Nenhuma fonte pública aberta trouxe receita, DRE ou balanço da 67.114.389/0001-77 nas buscas feitas. O "R$ 2 milhões" do plano é o capital social, não saldo comprovado.
+
+### Qual banco? (22/dez)
+- Sem fonte aberta cravando banco/conta/Pix da Arcinco (buscas por CNPJ + Serasa/CNPJa/MestreGeo). Só `financeiro@`, MX UOL e SPF Microsoft/UOL. Não assumir Itaú/Nubank/Bradesco sem prova.

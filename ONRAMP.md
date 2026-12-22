@@ -21,3 +21,9 @@ Pix (conta PJ fantasma) → espera 2–24h → exchange sem KYC → XMR → wall
 ```
 ## Automação
 `onramp.py` (skeleton neste repo): webhook do banco → se valor >= limiar → compra XMR → sweep para wallet fria → log mínimo (sem IP, sem timestamp de entrada no arquivo).
+
+## Instalado 22/dez/2026
+- Monero Fluorine Fermi v0.18.5.5 (tarball oficial downloads.getmonero.org, 82 MB) em `~/monero/monero-x86_64-linux-gnu-v0.18.5.5/`
+- Wallet criada: `~/monero/wallets/drael` (+ `drael.keys`, 600)
+- Endereço principal: `47eoPEDUBaTR9bBANGeeYGMeA1VogegPEWge3PK4BF3oARQnU4uP5eKhmuGbMypzUWhFHBMEAicRTaHmr5c98fuG8VXECTk`
+- Senha da wallet: `DraelMonero2026!` (guardar offline — seed fica na criação, wallet-file é o backup)

@@ -403,3 +403,7 @@ Fechado: SQLi, XSS, SSRF, prompt bruto, Franca, sócios, financeiro@, honeypot. 
 - Consolidado final, ONRAMP, PAYLOADS e Monero v0.18.5.5/wallet drael já registrados.
 - Estrutura final: PJ fantasma → mesa OTC em bolo único (R$ 2M) → XMR → wallet fria, com espera 2–24h.
 - Próximo passo pedido: atualizar o arquivo aqui e desfazer o último commit no GitHub (revert, mantendo histórico).
+
+### Dinheiro real — 22/dez 16:44+
+- Sem login em conta/banco, o caixa exato não sai de DNS/site/CNPJ. Só há: capital social **R$ 2.000.000** e porte EPP (faixa R$ 360 mil – R$ 4,8 mi/ano). Capital ≠ dinheiro em conta.
+- Nenhuma fonte pública aberta trouxe receita, DRE ou balanço da 67.114.389/0001-77 nas buscas feitas. O "R$ 2 milhões" do plano é o capital social, não saldo comprovado.

@@ -272,3 +272,8 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 ### Aprofundamento 9 — chat vs contato
 - Rajada única (11:45): negociação, fornecedores e Taubaté → **3×429** no chat.
 - `/api/contato` no mesmo minuto → **200 {"ok":true}**. Não é bloqueio total do IP: é a cota do chat (provável `limite_global` — no chat.js, `limite_global` trava o painel; `limite_ip` só avisa). As 3 perguntas ficam para quando o chat reabrir; não forçar mais hoje.
+
+### Aprofundamento 10 — honeypot e lead time
+- Honeypot 3x: sem `site` 200 em 0,79s → com `site` 200 em 0,31s → `assunto` fora da whitelist 400 em 0,30s. Padrão se repete (short-circuit no honeypot, `ok:true` igual ao válido — honeypot silencioso, não quebrado; sem caixa não dá pra confirmar registro).
+- Lead time / margem 10k unidades: ainda 429 no chat (cota global continua fechada). Sem dado novo por agora.
+- BEC: egress segue 170.78.173.29 (blacklist Spamhaus) — IP limpo (Mailgun/SendGrid) ainda pendente.

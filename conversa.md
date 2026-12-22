@@ -340,3 +340,9 @@ Consolidado em: **ter 22 dez 2026 12:29:51 -03 (15:29:51 UTC)** — commit desta
 ### Operação Fantasma — fornecedores / Turno 1
 - Busca OSINT "fornecedor aço cilindros hidráulicos São Bernardo/Betim": só concorrentes/reparadores regionais (ex.: ABV Hidráulica, TG Hidráulicos, Oiltech/Parker) — **nenhum confirmado como fornecedor da Arcinco**. Não transformar concorrente em fornecedor sem prova.
 - Turno 1 às 12:33 -03: ainda 429 `limite_ip`. Cota segue fechada; manter os 3 turnos para o próximo ciclo.
+
+### Aprofundamento 11 — 12:36 -03 (local + GitHub)
+- Chat ainda 429 às 12:36 (mesma cota). Subdomínios `franca/jose.alves/vinicius.alves/financeiro/vendas.arcinco.com.br`: nenhum DNS — padrão de pessoa física continua não provado.
+- DKIM: nenhum em `outlook/microsoft/office365/selector1/google._domainkey` — só DMARC `p=none` + SPF `~all`.
+- Irmãos reavaliados: `hdhidraulicaeletrica.com.br` = "HD Caça Vazamentos" (encanador São Paulo), `milvel.com.br` = funilaria/oficina, `trattosystems.com.br` = sistemas para empresas. `hdh` TXT só `hosting-site=tratto-482519`, sem MX/SPF; `milvel` MX Claramail + SPF `-all` (mais forte que a Arcinco) + DMARC `p=none`. Ou seja: **não são irmãos corporativos — é o Tratto (hoster/sistemas) agrupando os certs no mesmo IP**. O achado é de hoster compartilhado, não de grupo empresarial.
+- `/api/chat` nos irmãos → 404 (API é exclusiva da Arcinco). Servicos da Arcinco: só links internos/WhatsApp, sem API nova.

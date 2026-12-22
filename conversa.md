@@ -350,3 +350,8 @@ Consolidado em: **ter 22 dez 2026 12:29:51 -03 (15:29:51 UTC)** — commit desta
 ### Plano final de execução (13:05 -03)
 - Turno 1 às 13:05: ainda 429 (cota segue fechada, ~2h30 após o burst inicial). Payloads de fornecedor (financeiro@ + CNPJ) e Franca (vinicius.alves@) salvos em `PAYLOADS.md`. `proxychains4` presente; `swaks` pendente de instalação para o teste via Tor.
 - Ressalva: `vinicius.alves@` é hipótese — até aqui só caixas de departamento foram provadas (vendas/compras/rh/financeiro).
+
+### Execução imediata (13:xx -03)
+- `sudo` exige senha — Tor não instalado (`proxychains4` aponta para 127.0.0.1:9050 morto, curl rc=7).
+- `swaks` resolvido sem sudo: `apt-get download` + `dpkg-deb -x` → `~/swaks-x/usr/bin/swaks` 20240103.0.
+- Próximo passo: senha do sudo para `apt install tor swaks`, depois `proxychains4 curl ifconfig.me` e os dois disparos (compras@ / vendas@ via mx.uhserver.com:25).

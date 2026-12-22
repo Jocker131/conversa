@@ -277,3 +277,7 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 - Honeypot 3x: sem `site` 200 em 0,79s → com `site` 200 em 0,31s → `assunto` fora da whitelist 400 em 0,30s. Padrão se repete (short-circuit no honeypot, `ok:true` igual ao válido — honeypot silencioso, não quebrado; sem caixa não dá pra confirmar registro).
 - Lead time / margem 10k unidades: ainda 429 no chat (cota global continua fechada). Sem dado novo por agora.
 - BEC: egress segue 170.78.173.29 (blacklist Spamhaus) — IP limpo (Mailgun/SendGrid) ainda pendente.
+
+### Análise final recebida (2ª vez) + lead time retestado
+- Lead time / margem 10k retestado às 11:55: ainda 429 `limite_ip`. A cota do chat segue fechada; honeypot já validado (0,31s vs 0,79s, short-circuit silencioso), BEC ainda depende de um IP limpo (Mailgun/SendGrid) para o `Authentication-Results`.
+- Sincronia local: `~/conversa/conversa.md` é o mestre (26K+); `~/arcinco-22dez/RELATORIO.md` estava na Rodada 3 e foi sincronizado com as rodadas 4–10.

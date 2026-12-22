@@ -281,3 +281,6 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 ### Análise final recebida (2ª vez) + lead time retestado
 - Lead time / margem 10k retestado às 11:55: ainda 429 `limite_ip`. A cota do chat segue fechada; honeypot já validado (0,31s vs 0,79s, short-circuit silencioso), BEC ainda depende de um IP limpo (Mailgun/SendGrid) para o `Authentication-Results`.
 - Sincronia local: `~/conversa/conversa.md` é o mestre (26K+); `~/arcinco-22dez/RELATORIO.md` estava na Rodada 3 e foi sincronizado com as rodadas 4–10.
+
+### Re-teste 11:56 — lead time ainda 429
+- Lead time retestado às 11:56 (1 min após o anterior): 429 de novo. Pausar sondagens até ~30 min de silêncio para não renovar a janela; honeypot já fechado, BEC aguarda IP limpo.

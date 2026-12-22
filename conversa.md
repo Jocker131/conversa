@@ -336,3 +336,7 @@ Consolidado em: **ter 22 dez 2026 12:29:51 -03 (15:29:51 UTC)** — commit desta
 - **Fechado:** SQLi, XSS, SSRF, prompt bruto, takeover, honeypot (timing), Franca, sócios, `financeiro@`.
 - **Pendente:** Turno 1 (fornecedores), negociação/lead time e fornecedores no chat (cota 429); BEC com `Authentication-Results` de IP limpo.
 - **Próximo passo:** esperar ~30 min sem sondar, mandar os 3 turnos numa rajada só, e enviar o spoofing de IP limpo para ler o header.
+
+### Operação Fantasma — fornecedores / Turno 1
+- Busca OSINT "fornecedor aço cilindros hidráulicos São Bernardo/Betim": só concorrentes/reparadores regionais (ex.: ABV Hidráulica, TG Hidráulicos, Oiltech/Parker) — **nenhum confirmado como fornecedor da Arcinco**. Não transformar concorrente em fornecedor sem prova.
+- Turno 1 às 12:33 -03: ainda 429 `limite_ip`. Cota segue fechada; manter os 3 turnos para o próximo ciclo.

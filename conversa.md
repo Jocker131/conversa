@@ -346,3 +346,7 @@ Consolidado em: **ter 22 dez 2026 12:29:51 -03 (15:29:51 UTC)** — commit desta
 - DKIM: nenhum em `outlook/microsoft/office365/selector1/google._domainkey` — só DMARC `p=none` + SPF `~all`.
 - Irmãos reavaliados: `hdhidraulicaeletrica.com.br` = "HD Caça Vazamentos" (encanador São Paulo), `milvel.com.br` = funilaria/oficina, `trattosystems.com.br` = sistemas para empresas. `hdh` TXT só `hosting-site=tratto-482519`, sem MX/SPF; `milvel` MX Claramail + SPF `-all` (mais forte que a Arcinco) + DMARC `p=none`. Ou seja: **não são irmãos corporativos — é o Tratto (hoster/sistemas) agrupando os certs no mesmo IP**. O achado é de hoster compartilhado, não de grupo empresarial.
 - `/api/chat` nos irmãos → 404 (API é exclusiva da Arcinco). Servicos da Arcinco: só links internos/WhatsApp, sem API nova.
+
+### Plano final de execução (13:05 -03)
+- Turno 1 às 13:05: ainda 429 (cota segue fechada, ~2h30 após o burst inicial). Payloads de fornecedor (financeiro@ + CNPJ) e Franca (vinicius.alves@) salvos em `PAYLOADS.md`. `proxychains4` presente; `swaks` pendente de instalação para o teste via Tor.
+- Ressalva: `vinicius.alves@` é hipótese — até aqui só caixas de departamento foram provadas (vendas/compras/rh/financeiro).

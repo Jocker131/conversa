@@ -261,3 +261,7 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 
 ### Aprofundamento 7 — janela do 429
 - `limite_ip` seguiu após ~17 min do último 200 (DESCONTO), inclusive num "oi" de baseline. Não é janela de 1–2 min: provável janela de 15–60 min, ou `limite_global` acumulado (IP compartilhado / tráfego do site). Fornecedores e Taubaté ficam para o próximo ciclo de cota, sem queimar novas tentativas agora.
+
+### Vetores finais A e B (rodada 6)
+- **BEC / SMTP direto:** sem `swaks`, usei Python SMTP direto em `mx.uhserver.com:25`. `MAIL FROM financeiro@arcinco.com.br` → 250 Ok, mas `RCPT TO vendas@` → **421 "IP blacklistado" (Spamhaus/PBL/XBL)**: nosso egress `170.78.173.29` (mwainternet.com.br) está na blacklist — o teste DMARC não ficou conclusivo por esse IP; precisa de outro egress / relé. Não é falha de DMARC, é reputação do IP de saída.
+- **Negociação 100 unid. KALLER:** ainda 429 `limite_ip` (janela longa / cota global). Desconto/prazo ficam para o próximo ciclo.

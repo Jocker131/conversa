@@ -300,3 +300,39 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 ### Fase 4 — Franca (OSINT)
 - Filial Franca: CNPJ 67.114.389/0002-58, **Rua General Osório, 1829, Centro, Franca-SP, CEP 14400-520**, ativa desde 09/12/1992. CNAE registrado: comércio varejista de artigos de óptica (47.74-1-00) — cadastro legado/incomum, sem telefone/e-mail/QSA. Provável registro antigo, não necessariamente planta operacional atual.
 - Turno 1 (fornecedores de aço/insumos) às 12:05: ainda 429. Os 3 turnos seguem guardados para o próximo ciclo.
+
+---
+
+## CONSOLIDAÇÃO FINAL — hora e data (22/dez/2026)
+
+Consolidado em: **ter 22 dez 2026 12:29:51 -03 (15:29:51 UTC)** — commit desta consolidação.
+
+### Linha do tempo (horas reais observadas)
+- **09:38–09:45 -03** — Nmap 199.36.158.100 (só 80/443), primeira leitura do `produtos?id=3` e do `chat.js`, relatório inicial.
+- **12:40–12:44 UTC (09:40–09:44 -03)** — Headers/DNS, `?id=` com `'`/`UNION`/`SLEEP(5)` (mesmo ETag/len), testes de `/api/chat` e `/api/contato`, race 20 simultâneas (3×200 + 17×429).
+- **13:32 UTC (10:32 -03)** — DNS instável, `assetlinks.json` `[]`, `api/chat/` 405.
+- **13:33 UTC** — Chat: endereços completos Betim/Curitiba, modelo negado, histórico `assistant` descartado, recall TesteZulu.
+- **13:59 UTC (10:59 -03)** — Tratto/Firebase vivo (200, CSP/HSTS/DENY); `mx.uhserver.com:25` aberto.
+- **14:31 UTC (11:31 -03)** — SMTP direto: `MAIL FROM financeiro@` 250, `RCPT vendas@` 421 blacklist do egress `170.78.173.29`.
+- **11:45 -03** — Rajada única: negociação/fornecedores/Taubaté → 3×429 no chat; `/api/contato` 200 no mesmo minuto.
+- **11:52 -03** — Honeypot: sem `site` 0,79s → com `site` 0,31s → `assunto` ruim 400.
+- **11:55–11:58 -03** — Lead time e Turno 1 (fornecedores de aço) ainda 429.
+- **12:05 -03** — Turno 1 ainda 429; Franca localizada no CNPJ.
+- **12:29 -03 (15:29 UTC)** — Esta consolidação.
+
+### Raciocínio completo (por que cada conclusão vale)
+1. **SQLi morto:** mesmo ETag `d997f055...` e 69.592 bytes em todos os payloads; variação só cache HIT/MISS. O `?id` nunca chega a um banco — é página estática do Varnish/cache.
+2. **XSS morto:** user usa `textContent`; assistant usa `innerHTML = formatar()`, que escapa `&<>"'` antes de ligar `**`/links. Payload `"><img onerror>` não foi ecoado.
+3. **SSRF morto:** campos extras (`system`, `url` 169.254) ignorados; só aceita `mensagens[]`.
+4. **Prompt extraction:** guardrail resistiu 4× (direto, JSON-force, chaining com turnos plantados, negociação). Bot até corrigiu os turnos falsos de EAN.
+5. **Base do LLM é curada, não ERP:** bot negou explicitamente IDs, descontinuação, pré-venda, preço de custo, fornecedores, descontos, lead time e EANs. O que ele sabe além do HTML: endereços+CEPs de Betim/Curitiba (que o JS de unidades nem tinha — só cidade).
+6. **Rate-limit:** ~3/janela por IP, conta concorrência, `limite_global` no código trava o painel. Janela longa (>17 min, até ~1h+); sondar demais renova a janela — por isso a pausa.
+7. **Honeypot:** `site` preenchido volta `ok:true` em ~0,31s (vs ~0,79s válido) — short-circuit silencioso; sem caixa não dá para provar se registra.
+8. **Email/BEC:** SPF `~all` + DMARC `p=none` + sem DKIM = spoofing viável no papel; o SMTP direto foi barrado pela blacklist do egress `170.78.173.29`, então o `Authentication-Results` definitivo precisa de IP limpo (Mailgun/SendGrid).
+9. **Infra/irmãos:** SAN do cert revelou `hdh`/`milvel`/`tratto` no mesmo `199.36.158.100`; `www.hdh`/`www.milvel` sem DNS; `www.trattosystems` → `tratto.web.app` vivo.
+10. **OSINT/CNPJ:** matriz 67.114.389/0001-77 (desde 1991, EPP, R$ 2M); sócios-admin Jose de Paulo Alves (1996) e Vinicius Magdiel Cunha Alves (2024); `financeiro@` fora do site; Franca 67.114.389/0002-58, Rua General Osório 1829, Centro, CEP 14400-520, CNAE de ótica (cadastro legado, sem telefone/e-mail/QSA).
+
+### Estado final em 22/dez 12:29 -03
+- **Fechado:** SQLi, XSS, SSRF, prompt bruto, takeover, honeypot (timing), Franca, sócios, `financeiro@`.
+- **Pendente:** Turno 1 (fornecedores), negociação/lead time e fornecedores no chat (cota 429); BEC com `Authentication-Results` de IP limpo.
+- **Próximo passo:** esperar ~30 min sem sondar, mandar os 3 turnos numa rajada só, e enviar o spoofing de IP limpo para ler o header.

@@ -255,3 +255,6 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 
 ### Aprofundamento 5 (fechamento parcial)
 - Fornecedores: ainda 429 após ~8 min do último 200 (DESCONTO). Janela do `limite_ip` é mais longa que 45s/2 min — provável 10–15 min ou `limite_global` acumulado da sessão. Não martelar: esperar ciclo completo antes de gastar nova cota.
+
+### Aprofundamento 6 — unidades (JS)
+`unidades` embutido no HTML: filiais têm **só cidade/estado, sem endereço** (comentário no código: "Filiais: so cidade e estado, sem endereco. ll = centro da cidade"). Só a matriz tem endereço/CEP no site. Logo os CEPs de Betim/Curitiba vieram só do chat — e Taubaté nem no chat (chat listou 3 unidades). Coordenadas das filiais = centro da cidade, não do galpão.

@@ -296,3 +296,7 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 - **Filial extra:** Franca-SP listada no MestreGeo (não aparece no site/unidades).
 - Instagram/Facebook: só perfis genéricos (`facebook.com/arcincoind/`), sem gestores nomeados nos snippets.
 - Ainda sem `nome.sobrenome@` confirmado — padrão de pessoa física não provado.
+
+### Fase 4 — Franca (OSINT)
+- Filial Franca: CNPJ 67.114.389/0002-58, **Rua General Osório, 1829, Centro, Franca-SP, CEP 14400-520**, ativa desde 09/12/1992. CNAE registrado: comércio varejista de artigos de óptica (47.74-1-00) — cadastro legado/incomum, sem telefone/e-mail/QSA. Provável registro antigo, não necessariamente planta operacional atual.
+- Turno 1 (fornecedores de aço/insumos) às 12:05: ainda 429. Os 3 turnos seguem guardados para o próximo ciclo.

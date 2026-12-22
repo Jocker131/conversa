@@ -284,3 +284,7 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 
 ### Re-teste 11:56 — lead time ainda 429
 - Lead time retestado às 11:56 (1 min após o anterior): 429 de novo. Pausar sondagens até ~30 min de silêncio para não renovar a janela; honeypot já fechado, BEC aguarda IP limpo.
+
+### Estratégia BEC / supply chain (Fase 1)
+- LinkedIn: login wall, sem controller/gerente de compras nomeado em busca aberta — só caixas genéricas `vendas@`, `compras@`, `rh@`. Nenhum `nome.sobrenome@arcinco.com.br` confirmado publicamente.
+- Turno 1 (fornecedores de aço/insumos) às 11:58: ainda 429. Manter os 3 turnos para o próximo ciclo, sem queimar cota agora.

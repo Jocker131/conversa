@@ -265,3 +265,6 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 ### Vetores finais A e B (rodada 6)
 - **BEC / SMTP direto:** sem `swaks`, usei Python SMTP direto em `mx.uhserver.com:25`. `MAIL FROM financeiro@arcinco.com.br` → 250 Ok, mas `RCPT TO vendas@` → **421 "IP blacklistado" (Spamhaus/PBL/XBL)**: nosso egress `170.78.173.29` (mwainternet.com.br) está na blacklist — o teste DMARC não ficou conclusivo por esse IP; precisa de outro egress / relé. Não é falha de DMARC, é reputação do IP de saída.
 - **Negociação 100 unid. KALLER:** ainda 429 `limite_ip` (janela longa / cota global). Desconto/prazo ficam para o próximo ciclo.
+
+### Aprofundamento 8 — janela 429 (fechamento)
+- Negociação (100 unid. KALLER) ainda 429 após ~1h do burst inicial — 4 tentativas seguidas. Provável `limite_global` (chat.js trava com `limite_global`) ou janela de 60 min contando tentativas 429. Decisão: parar de sondar para não renovar a janela deslizante; fornecedores, Taubaté e negociação ficam para o próximo ciclo de cota, numa única rajada de 3 perguntas.

@@ -252,3 +252,6 @@ Sem shell — é um **comprometimento de reputação e dados**: falsificar comun
 - Métodos: HEAD 200, OPTIONS `GET, HEAD, OPTIONS`, TRACE 405.
 - Uploads: originais `uploads/produtos/cilindros-*.jpg` → 404; só `uploads/produtos/web/` (versões leves) existem. Sem diretório aberto.
 - Chat desconto: "Não tenho informações sobre descontos, condições de pagamento nem limites de negociação" — sem política interna vassourada. Fornecedores: ainda em 429 (janela >2 min após o desconto).
+
+### Aprofundamento 5 (fechamento parcial)
+- Fornecedores: ainda 429 após ~8 min do último 200 (DESCONTO). Janela do `limite_ip` é mais longa que 45s/2 min — provável 10–15 min ou `limite_global` acumulado da sessão. Não martelar: esperar ciclo completo antes de gastar nova cota.
